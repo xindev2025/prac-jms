@@ -1,0 +1,23 @@
+### Simple order send without special configuration
+POST http://localhost:8080/api/v1/orders/simple
+Content-Type: application/json
+
+{
+    "orderId": "ORD-001",
+    "customerId": "CUST-123",
+    "amount": 299.99,
+    "status": "PENDING",
+    "timestamp": "2024-11-15T10:30:00"
+}
+
+### Priority order with QoS settings
+POST http://localhost:8080/api/v1/orders/priority
+Content-Type: application/json
+
+{
+    "orderId": "ORD-002",
+    "customerId": "CUST-456",
+    "amount": 159.99,
+    "status": "PROCESSING",
+    "timestamp": "2024-11-15T10:30:00"
+}
