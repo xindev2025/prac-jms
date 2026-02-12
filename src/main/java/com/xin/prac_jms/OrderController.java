@@ -1,11 +1,14 @@
 package com.xin.prac_jms;
 
+import java.util.Map;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -29,4 +32,19 @@ public class OrderController {
         orderMessagingService.sendPriorityOrder(order);
         return ResponseEntity.ok("Order priority order with QoS settings: " + order.orderId());
     }
+
+    @PostMapping("/with-metadata")
+    public ResponseEntity<String> sendWithMetadata(@RequestBody Order order, @RequestParam String region){
+        Map<String, Object> metadata = Map.of("region", region);
+        orderMessagingService.sendOrderWithMetadata(order, metadata);
+        return ResponseEntity.ok("Order send with metadata: " + order.orderId());
+    }
+
+    @PostMapping("/process")
+    public ResponseEntity<Order> processOrder(@RequestBody Order order){
+        Order processed = orderMessagingService.processOrderSynchronously(order);
+        return ResponseEntity.ok(processed);
+    }
+
+    
 }

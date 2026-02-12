@@ -21,3 +21,28 @@ Content-Type: application/json
     "status": "PROCESSING",
     "timestamp": "2024-11-15T10:30:00"
 }
+
+###
+POST http://localhost:8080/api/v1/orders/with-metadata?region=PH
+Content-Type: application/json
+
+{
+  "orderId": "ORD-003",
+  "customerId": "CUST-789",
+  "amount": 749.50,
+  "status": "PENDING",
+  "timestamp": "2024-11-15T16:20:00"
+}
+
+### Send order for processing and wait for processed response
+### Demonstrates synchronous request-response messaging pattern
+POST http://localhost:8080/api/v1/orders/process
+Content-Type: application/json
+
+{
+  "orderId": "ORD-004",
+  "customerId": "CUST-999",
+  "amount": 2499.99,
+  "status": "PENDING",
+  "timestamp": "2024-11-15T18:00:00"
+}
